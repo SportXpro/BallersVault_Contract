@@ -90,6 +90,9 @@ export function bytesToBigInt(bytes: Uint8Array): bigint {
  */
 export function bigIntToBytes(value: bigint, length: number): Uint8Array {
   if (value < 0n) throw new RangeError("negative values have no place on this wire");
+  if (!Number.isInteger(length) || length < 0) {
+    throw new RangeError(`length must be a non-negative integer, got ${String(length)}`);
+  }
   const out = new Uint8Array(length);
   let remaining = value;
   for (let i = length - 1; i >= 0; i -= 1) {

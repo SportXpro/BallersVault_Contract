@@ -103,3 +103,18 @@ describe("plumbing", () => {
     expect(() => asciiToBytes("café")).toThrow();
   });
 });
+describe("bigIntToBytes width validation", () => {
+  it("allows a zero width for a zero value", () => {
+    expect(bigIntToBytes(0n, 0)).toEqual(new Uint8Array());
+  });
+
+  it("rejects fractional, non-finite and negative widths before allocating", () => {
+    for (const width of [1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1]) {
+      expect(() => bigIntToBytes(1n, width)).toThrow(/non-negative integer/);
+    }
+  });
+
+  it("rejects a value that overflows the fixed width", () => {
+    expect(() => bigIntToBytes(256n, 1)).toThrow(/does not fit/);
+  });
+});
