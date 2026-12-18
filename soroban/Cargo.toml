@@ -1,24 +1,17 @@
 [workspace]
 resolver = "2"
 exclude = ["vendor/soroban-env-host", "vendor/soroban-sdk"]
-members = [
-    "crates/hyperion-core",
-    "crates/hyperion-router",
-    "crates/hyperion-adapter-cctp",
-    "crates/hyperion-adapter-axelar",
-    "crates/hyperion-adapter-allbridge",
-]
+members = ["crates/ballers-vault"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-license = "Apache-2.0"
-repository = "https://github.com/StellarHyperion/stellarhyperion-contracts"
+license = "MIT"
+repository = "https://github.com/SportXpro/BallersVault_Contract"
 rust-version = "1.87"
 
 [workspace.dependencies]
 soroban-sdk = "29.0.1"
-hyperion-core = { path = "crates/hyperion-core" }
 
 [profile.release]
 opt-level = "z"
@@ -34,7 +27,8 @@ lto = true
 inherits = "release"
 debug-assertions = true
 
-# Native host compatibility patch; provenance and regression suites are in vendor/README.md.
+# Native host compatibility patch (RUSTSEC-2026-0387); provenance in vendor/README.md.
+# It only affects the native test host, never the deployed WASM.
 [patch.crates-io]
 soroban-env-host = { path = "vendor/soroban-env-host" }
 soroban-sdk = { path = "vendor/soroban-sdk" }
