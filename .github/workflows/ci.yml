@@ -27,6 +27,10 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - name: Install Stellar CLI
-        run: cargo install --locked stellar-cli
+        run: |
+          # stellar-cli links against D-Bus (keyring support); the runner lacks its headers.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libdbus-1-dev libudev-dev
+          cargo install --locked stellar-cli
       - name: Build release WASM
         run: stellar contract build --package ballers-vault
