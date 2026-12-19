@@ -2,26 +2,8 @@
 target/
 **/target/
 *.wasm
-!deployments/**/*.wasm.sha256
-# Regenerated on every `cargo test` run. Eight megabytes of ledger JSON that says nothing a
-# reviewer needs and conflicts on every branch.
+# Regenerated on every `cargo test` run.
 test_snapshots/
-
-# Foundry
-evm/out/
-evm/cache/
-evm/broadcast/
-# `evm/lib` is deliberately NOT ignored. forge-std and OpenZeppelin live there as pinned git
-# submodules, so a contributor who clones gets the exact revision the suite was run against
-# rather than whatever a registry resolves to on the day.
-evm/.gas-snapshot.tmp
-
-# Node
-node_modules/
-dist/
-packages/protocol/release/
-*.tsbuildinfo
-.pnpm-store/
 
 # Secrets. Nothing in here ever reaches a commit.
 .env
@@ -29,15 +11,9 @@ packages/protocol/release/
 !.env.example
 *.pem
 *.key
-!**/*.key.example
 secrets/
-.secrets
-keystore/
-*.keystore
 .stellar/
 .soroban/
-deployer.json
-signer.json
 *.mnemonic
 *.seed
 
@@ -45,13 +21,4 @@ signer.json
 .DS_Store
 .idea/
 .vscode/*
-!.vscode/extensions.json
 *.log
-coverage/
-lcov.info
-
-# Local planning notes, never committed
-.planning/
-
-# Generated authority observations from the local ownership rehearsal.
-evm/deployments/ownership-*.json
